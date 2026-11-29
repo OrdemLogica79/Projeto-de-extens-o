@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <title>Projeto de Extensão — Entidade X</title>
+ <!-- Manifest PWA -->
+ <link rel="manifest" href="manifest.webmanifest">
+ <!-- Cor do tema do app (PWA) -->
+ <meta name="theme-color" content="#0ea5e9">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BBH+Bogle&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=BBH+Bogle&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet"></noscript>
+<script defer src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+<script defer src="main.js"></script>
+<style>
+ * {
+   box-sizing: border-box;
+ }
+ body {
+   min-height: 100vh;
+   margin: 0;
+   background-color: #f8fafc;
+   color: #1e293b;
+   font-family: 'Inter', system-ui, sans-serif;
+   line-height: 1.5;
+ }
+ h1, h2, p {
+   margin: 0;
+ }
+ ul {
+   margin: 0;
+   padding: 0;
+   list-style: none;
+ }
+ a {
+   color: inherit;
+   text-decoration: inherit;
+ }
+ button, input {
+   font: inherit;
+ }
+ button {
+   cursor: pointer;
+   border: 0;
+ }
+ img {
+   display: block;
+   max-width: 100%;
+ }
+ .bg-blue-200 { background-color: #bfdbfe; }
+ .bg-green-600 { background-color: #16a34a; }
+ .bg-sky-600 { background-color: #0284c7; }
+ .bg-sky-700 { background-color: #0369a1; }
+ .bg-slate-50 { background-color: #f8fafc; }
+ .bg-slate-200 { background-color: #e2e8f0; }
+ .bg-white { background-color: #fff; }
+ .text-yellow-400 { color: #facc15; }
+ .text-slate-800 { color: #1e293b; }
+ .text-slate-500 { color: #64748b; }
+ .text-sky-700 { color: #0369a1; }
+ .text-white { color: #fff; }
+ .max-w-5xl { max-width: 64rem; }
+ .mx-auto { margin-right: auto; margin-left: auto; }
+ .mt-1 { margin-top: .25rem; }
+ .mt-2 { margin-top: .5rem; }
+ .mt-3 { margin-top: .75rem; }
+ .mt-4 { margin-top: 1rem; }
+ .mt-6 { margin-top: 1.5rem; }
+ .p-4 { padding: 1rem; }
+ .p-6 { padding: 1.5rem; }
+ .px-3 { padding-right: .75rem; padding-left: .75rem; }
+ .px-4 { padding-right: 1rem; padding-left: 1rem; }
+ .py-1 { padding-top: .25rem; padding-bottom: .25rem; }
+ .py-2 { padding-top: .5rem; padding-bottom: .5rem; }
+ .py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+ .pb-2 { padding-bottom: .5rem; }
+ .pb-24 { padding-bottom: 6rem; }
+ .text-sm { font-size: .875rem; line-height: 1.25rem; }
+ .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+ .text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+ .font-medium { font-weight: 500; }
+ .font-semibold { font-weight: 600; }
+ .font-bold { font-weight: 700; }
+ .block { display: block; }
+ .hidden { display: none; }
+ .inline-flex { display: inline-flex; }
+ .flex { display: flex; }
+ .grid { display: grid; }
+ .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+ .w-full { width: 100%; }
+ .items-center { align-items: center; }
+ .justify-between { justify-content: space-between; }
+ .gap-2 { gap: .5rem; }
+ .gap-3 { gap: .75rem; }
+ .gap-6 { gap: 1.5rem; }
+ .rounded { border-radius: .25rem; }
+ .rounded-lg { border-radius: .5rem; }
+ .rounded-xl { border-radius: .75rem; }
+ .border { border: 1px solid #cbd5e1; }
+ .border-b { border-bottom: 1px solid #e2e8f0; }
+ .border-slate-300 { border-color: #cbd5e1; }
+ .border-slate-200 { border-color: #e2e8f0; }
+ .shadow { box-shadow: 0 1px 3px rgb(15 23 42 / 10%), 0 1px 2px rgb(15 23 42 / 6%); }
+ .space-y-2 > :not(:first-child) { margin-top: .5rem; }
+ .space-y-3 > :not(:first-child) { margin-top: .75rem; }
+ .hover\:underline:hover { text-decoration: underline; }
+ .hover\:bg-sky-700:hover { background-color: #0369a1; }
+ .hover\:bg-green-700:hover { background-color: #15803d; }
+ .hover\:bg-slate-300:hover { background-color: #cbd5e1; }
+ .focus\:outline-none:focus { outline: 2px solid transparent; outline-offset: 2px; }
+ .focus\:ring-2:focus { box-shadow: 0 0 0 2px var(--focus-ring, #38bdf8); }
+ .focus\:ring-sky-400:focus { --focus-ring: #38bdf8; }
+ .skip-link {
+   position: absolute;
+   width: 1px;
+   height: 1px;
+   overflow: hidden;
+   clip: rect(0, 0, 0, 0);
+   white-space: nowrap;
+ }
+ .skip-link:focus {
+   position: fixed;
+   z-index: 20;
+   top: .5rem;
+   left: .5rem;
+   width: auto;
+   height: auto;
+   padding: .5rem .75rem;
+   clip: auto;
+   background-color: #0369a1;
+   color: #fff;
+   border-radius: .25rem;
+   white-space: normal;
+ }
+ header h1 {
+   font-family: sans-serif;
+ }
+ .side-image {
+   display: none;
+ }
+ @media (min-width: 1280px) {
+   .side-image {
+     display: block;
+     position: fixed;
+     top: 50%;
+     width: clamp(112px, calc((100vw - 1056px) / 2), 240px);
+     max-height: 85vh;
+     object-fit: cover;
+     transform: translateY(-50%);
+     border-radius: 0.75rem;
+   }
+   .side-image-left {
+     left: 1rem;
+   }
+   .side-image-right {
+     right: 1rem;
+   }
+ }
+ @media (min-width: 768px) {
+   .md\:hidden { display: none; }
+   .md\:mt-0 { margin-top: 0; }
+   .md\:flex { display: flex; }
+   .md\:gap-6 { gap: 1.5rem; }
+   .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+ }
+</style>
+
+</head>
+
+<body class="min-h-screen bg-slate-50 text-slate-800">
+  
+ <!-- Link pular para conteúdo (Acessibilidade) -->
+ <a href="#app" class="skip-link">
+ Ir para o conteúdo principal
+ </a>
+<header class="bg-blue-200 text-yellow-400 p-4">
+ <h1 class="text-3xl font-bold">Escola Modelo Solidária</h1>
+</header>
+ <main id="app" class="max-w-5xl mx-auto px-4 pb-24">
+ <!-- Navegação responsiva -->
+ <nav class="mt-4" aria-label="Navegação principal">
+ <button
+ ref="botaoMenu"
+ class="md:hidden inline-flex items-center gap-2 rounded bg-sky-600 px-3 py-2
+text-white
+ focus:outline-none focus:ring-2 focus:ring-sky-400"
+ @click="menuAberto = !menuAberto"
+ :aria-expanded="menuAberto.toString()"
+ aria-controls="menu-principal">
+ ☰ Menu
+ </button>
+ <ul id="menu-principal" class="mt-3 md:mt-0 md:flex md:gap-6"
+ :class="menuAberto ? 'block' : 'hidden md:flex'"
+ @keydown.esc="fecharMenuComEsc">
+ <li><a class="hover:underline focus:outline-none focus:ring-2 focus:ring-sky-400" href="#inicio">Início</a></li>
+ <li><a class="hover:underline focus:outline-none focus:ring-2 focus:ring-sky-400" href="#sobre">Sobre</a></li>
+ <li><a class="hover:underline focus:outline-none focus:ring-2 focus:ring-sky-400" href="#inscricao">Inscrições</a></li>
+ </ul>
+ </nav>
+ <div class="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
+ <!-- Seção de boas-vindas com contador reativo -->
+ <section id="inicio" aria-labelledby="sec-intro" class="bg-white rounded-xl shadow p-4">
+   <h2 id="sec-intro" class="text-xl font-semibold">Boas-vindas</h2>
+   <p class="mt-2">Contador: <strong class="text-sky-700" aria-live="polite">{{ contador }}</strong></p>
+   <button
+     class="mt-4 inline-flex items-center gap-2 rounded-lg bg-sky-600 px-4 py-2 text-white hover:bg-sky-700 focus:outline-none focus:ring-2 focus:ring-sky-400"
+     aria-label="Somar um ao contador"
+     @click="contador++">Somar +1</button>
+ </section>
+
+ <section id="sobre" aria-labelledby="sec-sobre" class="bg-white rounded-xl shadow p-4">
+   <h2 id="sec-sobre" class="text-xl font-semibold">Sobre</h2>
+   <p class="mt-2">Este projeto de extensão apresenta uma experiência web acessível e responsiva.</p>
+ </section>
+
+ <section id="inscricao" aria-labelledby="sec-inscricao" class="bg-white rounded-xl shadow p-4">
+   <h2 id="sec-inscricao" class="text-xl font-semibold">Inscrição em atividade</h2>
+   <form class="mt-4 space-y-3" @submit.prevent="adicionarInscrito">
+     <div>
+       <label for="nome" class="block font-medium">Nome do aluno</label>
+       <input id="nome" v-model="form.nome" required
+         class="mt-1 w-full rounded border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-400"
+         aria-describedby="d-nome">
+       <small id="d-nome" class="text-slate-500">Obrigatório</small>
+     </div>
+     <div>
+       <label for="turma" class="block font-medium">Turma</label>
+       <input id="turma" v-model="form.turma" required
+         class="mt-1 w-full rounded border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-400"
+         aria-describedby="d-turma">
+       <small id="d-turma" class="text-slate-500">Ex.: 2º ano A</small>
+     </div>
+     <button class="rounded bg-sky-600 px-4 py-2 text-white hover:bg-sky-700 focus:outline-none focus:ring-2 focus:ring-sky-400">
+       Adicionar
+     </button>
+   </form>
+ </section>
+
+ <section aria-labelledby="sec-inscritos" class="bg-white rounded-xl shadow p-4">
+   <h2 id="sec-inscritos" class="text-xl font-semibold">Inscritos</h2>
+   <ul class="mt-3 space-y-2">
+     <li v-for="(i, idx) in inscritos" :key="idx"
+       class="flex items-center justify-between gap-3 border-b border-slate-200 pb-2">
+       <span>{{ i.nome }} — {{ i.turma }}</span>
+       <button class="rounded bg-slate-200 px-3 py-1 hover:bg-slate-300 focus:outline-none focus:ring-2 focus:ring-sky-400"
+         @click="removerInscrito(idx)" :aria-label="`Remover inscrição de ${i.nome}`">
+         Remover
+       </button>
+     </li>
+   </ul>
+ </section>
+ </div>
+ <button
+   @click="agradecer = !agradecer"
+   class="mt-4 bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">
+   {{ agradecer ? 'Obrigado pela ajuda!' : 'Enviar agradecimento' }}
+ </button>
+   </main>
+
+   <footer class="max-w-5xl mx-auto px-4 py-8 text-sm text-slate-500">
+     <p>Projeto de Extensão Front-end</p>
+   </footer>
+
+   <script>
+     if ('serviceWorker' in navigator) {
+       window.addEventListener('load', () => {
+         navigator.serviceWorker.register('./sw.js').catch((error) => {
+           console.error('Falha ao registrar o Service Worker:', error);
+         });
+       });
+     }
+   </script>
+  <img src="download.png" alt="Estudante diante de uma lousa com uma mensagem sobre aprender" class="side-image side-image-left" loading="lazy" decoding="async">
+  <img src="download (1).png" alt="Estudante estudando programação e tecnologia" class="side-image side-image-right" loading="lazy" decoding="async">
+</body>
+</html>
